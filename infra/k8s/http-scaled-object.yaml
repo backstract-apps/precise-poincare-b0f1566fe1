@@ -8,6 +8,11 @@ spec:
     - cc1fbde45ead-in-south-01.mayson.dev
   pathPrefixes:
     - /us-east-2-backstractelb-b79652-coll-d4cab9958ce0429585bca29a60fdc7e9/ # e.g. /infallible-naveen-... precise-poincare-b0f1566fe1/
+  intercepting:
+    exclude:
+      headers:
+        # KEDA will ignore requests from these agents
+        User-Agent: ".*Prometheus.*|.*Alloy.*|.*GrafanaAgent.*" 
   scaleTargetRef:
     name: precise-poincare-b0f1566fe1-depl
     kind: Deployment
